@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohamed Yoosuf | Full Stack Developer</title>
+<meta name="description" content="Portfolio of Mohamed Yoosuf, a software engineering undergraduate building full stack web apps with React, Node.js, Python and MongoDB.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F6FA;--surface:#FFFFFF;--ink:#12213B;--muted:#55627A;--line:#D9DFEA;
+  --accent:#0B7A85;--accent-soft:#D6EEF0;--pop:#F2B01E;color-scheme:light;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0D1626;--surface:#152238;--ink:#E8EDF6;--muted:#9AA7BD;--line:#26354F;--accent:#4CC3CE;--accent-soft:#17384A;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0D1626;--surface:#152238;--ink:#E8EDF6;--muted:#9AA7BD;--line:#26354F;--accent:#4CC3CE;--accent-soft:#17384A;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin-bottom:2rem}
+p{margin:0}
+
+/* progress + nav */
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:40}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:1.25rem;height:64px}
+.brand{font:800 1.25rem var(--display);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:.5rem}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--pop)}
+nav a.l{text-decoration:none;color:var(--muted);font-weight:500;font-size:.98rem;padding:.25rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav a.l:hover,nav a.l.on{color:var(--ink);border-color:var(--accent)}
+#theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem}
+@media(max-width:640px){nav a.l{display:none}}
+
+/* hero */
+.hero{padding:clamp(3rem,8vw,6rem) 0 3rem;display:grid;grid-template-columns:1.5fr 1fr;gap:3rem;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.avatar{order:-1;max-width:220px}}
+.status{display:inline-flex;align-items:center;gap:.6rem;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:.4rem 1rem;font-weight:500;font-size:.95rem;margin-bottom:1.5rem}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#2FB36B;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,179,107,.55)}100%{box-shadow:0 0 0 10px rgba(47,179,107,0)}}
+h1{font-size:clamp(3.2rem,9vw,6.4rem);font-weight:800}
+h1 span{display:block}
+.role{font:500 clamp(1.15rem,2.4vw,1.5rem)/1.35 var(--display);color:var(--accent);margin:1.25rem 0 .75rem}
+.lede{color:var(--muted);max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:transform .2s,background .2s,color .2s}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-3px)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.avatar{position:relative;aspect-ratio:1;width:100%;border-radius:38% 62% 55% 45% / 45% 40% 60% 55%;background:var(--accent);overflow:hidden;display:grid;place-items:center;box-shadow:14px 14px 0 var(--pop);animation:morph 12s ease-in-out infinite alternate}
+.avatar b{font:800 clamp(4rem,10vw,6.5rem) var(--display);color:var(--bg)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes morph{to{border-radius:55% 45% 40% 60% / 55% 60% 40% 45%}}
+
+/* pipeline (the signature moment) */
+.flow{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.5rem 1.5rem 1.25rem}
+.flow p{color:var(--muted);font-size:.95rem;margin-bottom:.75rem}
+.scroll{overflow-x:auto}
+.flow svg{min-width:620px;width:100%;height:auto;display:block}
+.node rect{fill:var(--bg);stroke:var(--line);stroke-width:2;animation:lit 9s infinite}
+.node text{fill:var(--ink);font:800 16px var(--display);text-anchor:middle}
+.node text.s{fill:var(--muted);font:500 13px var(--body)}
+.node:nth-of-type(2) rect{animation-delay:0s}.node:nth-of-type(3) rect{animation-delay:3s}
+.node:nth-of-type(4) rect{animation-delay:6s}.node:nth-of-type(5) rect{animation-delay:8.1s}
+@keyframes lit{0%{stroke:var(--accent);fill:var(--accent-soft)}10%{stroke:var(--accent);fill:var(--accent-soft)}16%,100%{stroke:var(--line);fill:var(--bg)}}
+.track{stroke:var(--line);stroke-width:2;stroke-dasharray:5 7}
+.packet{fill:var(--pop)}
+.hero > *{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero > :nth-child(2){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+
+section{padding:5rem 0 1rem}
+
+/* projects */
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(1.5rem,3vw,2.5rem);margin-bottom:1.5rem;display:grid;grid-template-columns:1fr 1.1fr;gap:2rem}
+@media(max-width:820px){.proj{grid-template-columns:1fr}}
+.proj h3{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;margin-bottom:.5rem}
+.tag{display:inline-block;font-size:.85rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:.2rem .8rem;margin-bottom:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:.25rem .7rem;font-size:.9rem;font-weight:500}
+details{border-top:1px solid var(--line);padding-top:1rem;align-self:start}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font:800 1.4rem/1 var(--display);color:var(--accent);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+summary::-webkit-details-marker{display:none}
+dl{margin:1rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.25rem}
+dt{font-weight:600}dd{margin:0;color:var(--muted)}
+details[open] dl{animation:rise .4s both}
+.gh{display:inline-block;margin-top:1.25rem;font-weight:600;color:var(--accent)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2.5rem 3rem}
+.skills h3{font-size:1.25rem;margin-bottom:1rem;font-weight:800}
+.skills .chips{margin:0}
+.skills .chips li{transition:transform .2s,border-color .2s}
+.skills .chips li:hover{transform:translateY(-3px);border-color:var(--accent)}
+
+/* education timeline */
+.tl{position:relative;margin:0;padding:0 0 0 2rem;list-style:none;max-width:640px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;padding-bottom:2rem}
+.tl li::before{content:"";position:absolute;left:-2rem;top:.45rem;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl li.now::before{background:var(--pop);border-color:var(--pop)}
+.tl time{color:var(--accent);font-weight:600}
+.tl h3{font-size:1.3rem;font-weight:800;margin:.15rem 0}
+.tl p{color:var(--muted)}
+.langs{display:flex;gap:2rem;flex-wrap:wrap;margin-top:1rem}
+.langs div{font-weight:600}.langs span{color:var(--muted);font-weight:400;display:block;font-size:.9rem}
+
+/* contact */
+.contact{margin:5rem 0 0;background:var(--ink);color:var(--bg);padding:clamp(2.5rem,6vw,4.5rem) 0}
+.contact h2{font-size:clamp(2.2rem,6vw,4rem);max-width:15ch}
+.contact p{max-width:48ch;opacity:.8;margin-bottom:2rem}
+.contact .btn{border-color:var(--bg);color:var(--bg)}
+.contact .btn.fill{background:var(--pop);border-color:var(--pop);color:#12213B}
+.contact .btn:hover{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.meta{margin-top:2.5rem;font-size:.95rem;opacity:.7}
+footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:.9rem}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top"><i></i>Mohamed Yoosuf</a>
+    <a class="l" href="#work">Projects</a>
+    <a class="l" href="#skills">Skills</a>
+    <a class="l" href="#education">Education</a>
+    <a class="l" href="#contact">Contact</a>
+    <button id="theme" type="button" aria-label="Switch colour theme">◐</button>
+  </nav>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <p class="status">Open to full stack internships</p>
+      <h1><span>Mohamed</span><span>Yoosuf</span></h1>
+      <p class="role">Software engineering undergraduate</p>
+      <p class="lede">I build responsive web apps from the interface to the API, with React, Node.js, Python and MongoDB. I’m looking for an internship where I can learn industry practice and ship real features with a team.</p>
+      <div class="cta">
+        <a class="btn fill" href="#work">See my projects</a>
+        <a class="btn ghost" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <div class="avatar" aria-label="Photo of Mohamed Yoosuf">
+      <b aria-hidden="true">MY</b>
+      <img src="photo.jpg" alt="Mohamed Yoosuf" onerror="this.remove()">
+    </div>
+  </div>
+
+  <div class="flow">
+    <p>How my final-year project moves a loan application from form to score.</p>
+    <div class="scroll">
+    <svg viewBox="0 0 720 110" role="img" aria-label="Request flow: React interface, Node.js backend, Flask ML API, credit decision">
+      <line class="track" x1="75" y1="55" x2="645" y2="55"/>
+      <g class="node"><rect x="10" y="27" width="130" height="56" rx="12"/><text x="75" y="52">React UI</text><text class="s" x="75" y="71">Applicant form</text></g>
+      <g class="node"><rect x="200" y="27" width="130" height="56" rx="12"/><text x="265" y="52">Node.js</text><text class="s" x="265" y="71">Backend</text></g>
+      <g class="node"><rect x="390" y="27" width="130" height="56" rx="12"/><text x="455" y="52">Flask API</text><text class="s" x="455" y="71">ML scoring</text></g>
+      <g class="node"><rect x="580" y="27" width="130" height="56" rx="12"/><text x="645" y="52">Decision</text><text class="s" x="645" y="71">Score returned</text></g>
+      <circle class="packet" r="7"><animateMotion dur="9s" repeatCount="indefinite" path="M75 55 H645"/></circle>
+    </svg>
+    </div>
+  </div>
+</div>
+
+<section id="work"><div class="wrap">
+  <h2>Projects</h2>
+
+  <article class="proj">
+    <div>
+      <span class="tag">Final year project</span>
+      <h3>ML credit scoring and decision-making system</h3>
+      <p>A full stack system that scores loan applicants with machine learning. A React.js interface collects the data, a Node.js backend handles the requests, and a Python Flask API returns the score.</p>
+      <ul class="chips"><li>React.js</li><li>Node.js</li><li>Python</li><li>Flask</li><li>Machine learning</li><li>HTML</li><li>CSS</li></ul>
+      <a class="gh" href="https://github.com/yoosufaamir" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
+    <details open>
+      <summary>How it’s built</summary>
+      <dl>
+        <dt>Frontend</dt><dd>React.js, HTML and CSS</dd>
+        <dt>Backend</dt><dd>Node.js</dd>
+        <dt>Scoring</dt><dd>Python Flask API running the ML model</dd>
+        <dt>Output</dt><dd>A credit score that supports the decision</dd>
+      </dl>
+    </details>
+  </article>
+
+  <article class="proj">
+    <div>
+      <span class="tag">Group project, back-end developer</span>
+      <h3>Skill Share: peer-to-peer learning platform</h3>
+      <p>A platform where people swap skills by teaching each other. I built the backend and added live video sessions, working with my team through Git and GitHub in an Agile workflow.</p>
+      <ul class="chips"><li>Node.js</li><li>JavaScript</li><li>MongoDB</li><li>Jitsi Meet</li><li>Git and GitHub</li><li>Agile</li></ul>
+      <a class="gh" href="https://github.com/yoosufaamir" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
+    <details>
+      <summary>How it’s built</summary>
+      <dl>
+        <dt>Backend</dt><dd>Node.js, JavaScript and MongoDB</dd>
+        <dt>Live sessions</dt><dd>Jitsi Meet video integration</dd>
+        <dt>Frontend</dt><dd>JavaScript, HTML and CSS</dd>
+        <dt>Teamwork</dt><dd>Git and GitHub in an Agile workflow</dd>
+      </dl>
+    </details>
+  </article>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><h3>Languages and frameworks</h3><ul class="chips"><li>JavaScript</li><li>React.js</li><li>Node.js</li><li>Python</li><li>SQL</li><li>HTML</li><li>CSS</li><li>Tailwind</li><li>C++</li><li>C#</li><li>PHP</li><li>R</li></ul></div>
+    <div><h3>Tools and data</h3><ul class="chips"><li>Git and GitHub</li><li>MongoDB</li><li>Firebase</li><li>VS Code</li><li>Android Studio</li><li>R Studio</li></ul></div>
+    <div><h3>How I work</h3><ul class="chips"><li>Problem solving</li><li>Team collaboration</li><li>Communication</li><li>Time management</li><li>Logical thinking</li><li>Quick learner</li><li>Adaptability</li><li>Creativity</li></ul></div>
+  </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <h2>Education</h2>
+  <ol class="tl">
+    <li><time>2025</time><h3>Higher Diploma in Software Engineering</h3><p>Cardiff Metropolitan University. Completed.</p></li>
+    <li class="now"><time>2026</time><h3>BSc (Hons) Computer Science, Software Engineering</h3><p>University of Wolverhampton. Undergraduate.</p></li>
+  </ol>
+  <div class="langs"><div>English<span>Fluent</span></div><div>Sinhala<span>Fluent</span></div><div>Tamil<span>Native</span></div></div>
+</div></section>
+</main>
+
+<div class="contact" id="contact"><div class="wrap">
+  <h2>Hiring a full stack intern?</h2>
+  <p>I’m ready to start, keen to learn, and quick to pick up new tools. Send me a message and I’ll reply promptly.</p>
+  <div class="cta">
+    <a class="btn fill" href="mailto:yoosufaamir1@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/yoosufaamir" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/yoosufaamir" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <p class="meta">yoosufaamir1@gmail.com &nbsp;|&nbsp; +94 77 5853 672 &nbsp;|&nbsp; Kandy, Sri Lanka</p>
+</div></div>
+<footer>© 2026 Mohamed Yoosuf</footer>
+
+<script>
+(function(){
+  var root=document.documentElement,bar=document.getElementById('bar');
+  try{var t=localStorage.getItem('theme');if(t)root.setAttribute('data-theme',t)}catch(e){}
+  document.getElementById('theme').addEventListener('click',function(){
+    var dark=getComputedStyle(root).colorScheme==='dark',next=dark?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next)}catch(e){}
+  });
+  var links=[].slice.call(document.querySelectorAll('nav a.l'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+    var cur=-1;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<innerHeight*.4)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var s=document.querySelector('.flow svg');if(s&&s.pauseAnimations)s.pauseAnimations();
+  }
+})();
+</script>
+</body>
+</html>
